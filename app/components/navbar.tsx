@@ -1,4 +1,9 @@
 import Link from "next/link";
+import {
+  dashboard,
+  scheduled,
+  scheduledCountryUS,
+} from "../constant/apiConstant";
 
 export const Navbar = () => {
   return (
@@ -6,9 +11,16 @@ export const Navbar = () => {
       <Link href="/">Home</Link>
 
       <div className="flex gap-6">
-        <Link href="/dashboard">Dashboard</Link>
+        {/*   <Link href="/dashboard">Dashboard</Link>
         <Link href="/scheduled">TV Shows</Link>
-        <Link href="/scheduled?country=US">US Shows</Link>
+        <Link href="/scheduled?country=US">US Shows</Link> */}
+        <Link href="/">Home</Link>
+
+        <div className="flex gap-6">
+          <Link href={dashboard}>Dashboard</Link>
+          <Link href={scheduled}>TV Shows</Link>
+          <Link href={scheduledCountryUS}>US Shows</Link>
+        </div>
       </div>
     </nav>
   );

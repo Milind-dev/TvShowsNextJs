@@ -44,6 +44,7 @@ export default async function getSchedule(
     ? `https://api.tvmaze.com/schedule?country=${country}`
     : `https://api.tvmaze.com/schedule`;
 
+    
   const res = await fetch(url);
 
   if (!res.ok) {
