@@ -1,24 +1,113 @@
+// "use client";
+
+// import { useEffect, useState } from "react";
+// import Link from "next/link";
+// import useDebounceSearch from "./hooks/useDebounce";
+
+// type Show = {
+//   id: number;
+//   name: string;
+//   image?: {
+//     medium: string;
+//   };
+// };
+
+// type SearchResult = {
+//   score: number;
+//   show: Show;
+// };
+
+// export default function Page() {
+//   const [query, setQuery] = useState("");
+//   const [results, setResults] = useState<SearchResult[]>([]);
+
+//   const debouncedQuery = useDebounceSearch(query, 500);
+
+//   useEffect(() => {
+//     const fetchShows = async () => {
+//       if (!debouncedQuery) {
+//         setResults([]);
+//         return;
+//       }
+
+//       const res = await fetch(
+//         `https://api.tvmaze.com/search/shows?q=${debouncedQuery}`,
+//       );
+
+//       const data = await res.json();
+//       setResults(data);
+//     };
+
+//     fetchShows();
+//   }, [debouncedQuery]);
+
+//   return (
+//     <div className="max-w-xl mx-auto p-6">
+//       <h1 className="text-2xl font-bold mb-4">Search TV Shows</h1>
+
+//       <input
+//         type="text"
+//         placeholder="Search show..."
+//         value={query}
+//         onChange={(e) => setQuery(e.target.value)}
+//         className="border px-3 py-2 rounded w-full"
+//       />
+
+//       <div className="mt-6 space-y-3">
+//         {results.map((item) => (
+//           <Link key={item.show.id} href={`/shows/${item.show.id}`}>
+//             {/* const res = await fetch(`https://api.tvmaze.com/shows/${id}`, { */}
+
+//             <div className="border p-3 hover:bg-gray-100 cursor-pointer flex gap-4">
+//               {item.show.image && (
+//                 <img
+//                   src={item.show.image.medium}
+//                   alt={item.show.name}
+//                   className="w-16 rounded"
+//                 />
+//               )}
+
+//               <div>
+//                 <p className="font-semibold">{item.show.name}</p>
+//                 <p className="text-sm text-gray-500">Show ID: {item.show.id}</p>
+//               </div>
+//             </div>
+//           </Link>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
+
 "use client";
+
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import useDebounceSearch from "./hooks/useDebounce";
+
 type Show = {
   id: number;
   name: string;
+  image?: {
+    medium: string;
+  };
 };
+
 type SearchResult = {
   score: number;
   show: Show;
 };
 
-export default function Home() {
+export default function Page() {
   const [query, setQuery] = useState("");
-  const [result, setResult] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<SearchResult[]>([]);
+
   const debouncedQuery = useDebounceSearch(query, 500);
 
   useEffect(() => {
     const fetchShows = async () => {
       if (!debouncedQuery) {
-        setResult([]);
+        setResults([]);
         return;
       }
 
@@ -27,62 +116,45 @@ export default function Home() {
       );
 
       const data = await res.json();
-      setResult(data);
+      setResults(data);
     };
 
     fetchShows();
   }, [debouncedQuery]);
 
-  /*  const handleSearch = async () => {
-    if (!query) return;
-    const res = await fetch(`https://api.tvmaze.com/search/shows?q=${query}`);
-    const data = await res.json();
-    setResult(data);
-  }; */
-
-  /* export default function useDebounceSearch<T>(value:T,delay:number):T{} */
-
-  /*   useEffect(() => {
-    const timer = setTimeout(async () => {
-      if (!query) {
-        setResult([]);
-        return;
-      }
-
-      const res = await fetch(`https://api.tvmaze.com/search/shows?q=${query}`);
-
-      const data = await res.json();
-      setResult(data);
-    }, 500); // debounce delay
-
-    return () => clearTimeout(timer);
-  }, [query]); */
-
   return (
-    <div className="min-h-screen p-2 ">
-      <h1 className="text-white font-2 shadow-amber-150 ml-12 py-3">
-        Search Inputs
-      </h1>
+    <div className="max-w-xl mx-auto p-6">
+      <h1 className="text-2xl font-bold mb-4">Search TV Shows</h1>
+
       <input
-        className="text-white font-2 shadow-amber-150 ml-12"
         type="text"
-        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search show..."
         value={query}
-        placeholder="search query"
+        onChange={(e) => setQuery(e.target.value)}
+        className="border px-3 py-2 rounded w-full"
       />
 
-      {/* <button
-        onClick={handleSearch}
-        className="bg-indigo-500 text-white px-4 py-2 rounded"
-      >
-        Search
-      </button> */}
+      <div className="mt-6 space-y-3">
+        {results.map((item) => (
+          <Link key={item.show.id} href={`/shows/${item.show.id}`}>
+            <div className="border p-3 hover:bg-gray-100 cursor-pointer flex gap-4">
+              {item.show.image && (
+                <img
+                  src={item.show.image.medium}
+                  alt={item.show.name}
+                  className="w-16 rounded"
+                />
+              )}
 
-      {result.map((item) => (
-        <div key={item.show.id} className="border p-3 mb-2">
-          {item.show.name}
-        </div>
-      ))}
+              <div>
+                <p className="font-semibold">{item.show.name}</p>
+
+                <p className="text-sm text-gray-500">Show ID: {item.show.id}</p>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

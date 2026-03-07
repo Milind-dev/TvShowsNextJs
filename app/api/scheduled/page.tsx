@@ -45,7 +45,7 @@ export default async function getSchedule(
     : `https://api.tvmaze.com/schedule`;
 
     
-  const res = await fetch(url);
+  const res = await fetch(url); 
 
   if (!res.ok) {
     throw new Error("Failed to fetch schedule");

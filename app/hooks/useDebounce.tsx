@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-export default function useDebounceSearch<T>(value: T, delay: number): T {
-  const [debounceValue, setDebouncedValue] = useState(value);
+export default function useDebounceSearch(value: string, delay: number) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedValue(value);
     }, delay);
-    return () => clearInterval(timer);
+
+    return () => clearTimeout(timer);
   }, [value, delay]);
 
-  return debounceValue;
+  return debouncedValue;
 }
